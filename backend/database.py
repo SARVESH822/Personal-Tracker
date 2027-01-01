@@ -13,7 +13,11 @@ RAW_DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if RAW_DATABASE_URL:
     # Normalize legacy postgres:// URLs (common on cloud providers) for SQLAlchemy 2.x
     if RAW_DATABASE_URL.startswith("postgres://"):
-        DATABASE_URL = "postgresql://" + RAW_DATABASE_URL[len("postgres://"):]
+        DATABASE_URL = RAW_DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+    elif RAW_DATABASE_URL.startswith("postgresql://"):
+        DATABASE_URL = RAW_DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
+    elif RAW_DATABASE_URL.startswith("postgresql+psycopg://"):
+        DATABASE_URL = RAW_DATABASE_URL.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
     else:
         DATABASE_URL = RAW_DATABASE_URL
     IS_SQLITE = False
