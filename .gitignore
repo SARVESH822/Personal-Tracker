@@ -1,0 +1,17 @@
+﻿# Environment & secrets
+.env
+backend/.env
+*.pem
+
+# Local DB & caches
+backend/tracker.db
+*.db
+*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments & editor junk
+backend/.venv/
+venv/
+.vscode/
